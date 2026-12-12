@@ -22,7 +22,6 @@
             --active-glow: var(--primary-green);
         }
 
-        /* ล็อก Body ไม่ให้ Scroll บนหน้าจอขนาดใหญ่ */
         body {
             font-family: 'Kanit', sans-serif;
             background: var(--bg-gradient);
@@ -32,7 +31,6 @@
             position: relative;
         }
 
-        /* --- Background Animations --- */
         .cyber-grid {
             position: fixed; inset: 0;
             background-image: 
@@ -68,7 +66,6 @@
             100% { transform: translateX(100vw) skewX(-45deg); opacity: 0; }
         }
 
-        /* --- Layout Container (บังคับ 1 หน้าเต็ม) --- */
         .dashboard-wrapper {
             position: relative; z-index: 2;
             max-width: 1500px; width: 95%; margin: 0 auto;
@@ -77,7 +74,6 @@
             justify-content: space-between;
         }
 
-        /* การจัดระยะสำหรับ Desktop ให้อยู่ใน 100vh */
         @media (min-width: 992px) {
             body { height: 100vh; overflow: hidden; display: flex; align-items: center; }
             .dashboard-wrapper { height: 96vh; }
@@ -90,7 +86,6 @@
             .core-system-card i { font-size: 3rem !important; }
         }
 
-        /* --- Header Section --- */
         .dashboard-header {
             display: flex; justify-content: space-between; align-items: flex-end;
             margin-bottom: 1.5vh; padding-bottom: 1vh;
@@ -122,7 +117,6 @@
         .status-dot { width: 8px; height: 8px; background: var(--primary-green); border-radius: 50%; box-shadow: 0 0 10px var(--primary-green); animation: blink 1s infinite; }
         @keyframes blink { 50% { opacity: 0.3; } }
 
-        /* --- Section Titles --- */
         .section-title {
             font-family: 'Rajdhani', sans-serif; color: #fff; font-weight: 800; letter-spacing: 4px;
             text-transform: uppercase; display: flex; align-items: center; gap: 15px; margin-bottom: 2vh;
@@ -130,7 +124,6 @@
         .section-title i { color: var(--accent, var(--primary-green)); font-size: 1.2rem; }
         .section-title .line { flex-grow: 1; height: 1px; background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent); }
 
-        /* --- ปุ่มตั้งค่าซ่อน/แสดงเมนู --- */
         .btn-config-menu {
             background: rgba(255, 255, 255, 0.04);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -159,12 +152,10 @@
             box-shadow: 0 0 12px rgba(255, 193, 7, 0.25);
         }
 
-        /* คลาสสำหรับซ่อนเมนู */
         .hidden-menu {
             display: none !important;
         }
 
-        /* --- สไตล์รายการ Switch ใน Modal --- */
         .menu-switch-item {
             display: flex;
             align-items: center;
@@ -197,7 +188,6 @@
             box-shadow: 0 0 10px rgba(0, 166, 62, 0.5);
         }
 
-        /* --- Hero Core Systems --- */
         .hero-row { margin-bottom: 2.5vh; }
         .core-system-card {
             display: flex; justify-content: space-between; align-items: center;
@@ -228,7 +218,6 @@
             filter: drop-shadow(0 0 15px var(--accent));
         }
 
-        /* --- Tool Buttons --- */
         .tool-btn {
             display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px;
             background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px;
@@ -252,14 +241,13 @@
         }
         .tool-btn:hover h5 { color: var(--accent); }
 
-        /* --- Internal Ops (Bento Grid) --- */
         .bento-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 1.5vh; perspective: 1000px; margin-bottom: 2.5vh;
         }
         @media (min-width: 1200px) {
-            .bento-grid { grid-template-columns: repeat(5, 1fr); }
+            .bento-grid { grid-template-columns: repeat(4, 1fr); }
         }
         
         .bento-card {
@@ -291,7 +279,6 @@
         .bento-card:hover .bento-text h6 { color: var(--accent); transform: translateZ(5px); }
         .bento-card:hover .bento-text small { color: #fff; }
 
-        /* --- GPS Dock --- */
         .gps-dock {
             display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
             background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05);
@@ -329,7 +316,6 @@
             transform: scale(1.2) translateY(-10px) rotate(360deg); 
         }
 
-        /* --- Modals CSS --- */
         .modal-content { background: rgba(10, 15, 25, 0.98); backdrop-filter: blur(25px); border: 1px solid rgba(255,255,255,0.1); color: #fff; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.8); }
         .modal-header { border-bottom: 1px solid rgba(255,255,255,0.1); padding: 20px 25px; }
         .modal-footer { border-top: 1px solid rgba(255,255,255,0.1); padding: 15px 25px; }
@@ -420,21 +406,20 @@
             <div class="section-title" style="--accent: #FFC107;">
                 <i class="fa-solid fa-microchip"></i> INTERNAL OPERATIONS
                 <div class="line"></div>
-                <!-- ปุ่มเดียวสำหรับเปิดหน้าต่าง Switch เลือกซ่อน/แสดงเมนู -->
                 <button class="btn-config-menu" onclick="openMenuSettingsModal()">
                     <i class="fa-solid fa-sliders"></i> <span id="menuStatusLabel">ตั้งค่าเมนู</span>
                 </button>
             </div>
             
             <div class="bento-grid" id="internalOpsGrid">
+                <a href="https://vkttrans.github.io/Nexus/" target="_blank" class="bento-card" data-menu-id="nexus" data-menu-name="VKT NEXUS (ลางาน / พนักงาน / สมัครงาน)" style="--accent: #00E676; --accent-rgb: 0, 230, 118;" onmouseenter="setGlow('#00E676')" onmouseleave="resetGlow()">
+                    <div class="bento-icon"><i class="fa-solid fa-layer-group"></i></div>
+                    <div class="bento-text"><h6>VKT NEXUS</h6><small>HR / LEAVE / CAREERS</small></div>
+                </a>
+
                 <a href="https://script.google.com/a/macros/vkttransport.com/s/AKfycbzWYtdLeHp3uw1Bb0cXPNDSyKdTDMMg3h9JWqqWr7iOEL4VM-GrEqJsFECeCtR4-xxkcg/exec" target="_blank" class="bento-card" data-menu-id="withdraw" data-menu-name="เบิกเงิน (WITHDRAW)" style="--accent: #FFC107; --accent-rgb: 255, 193, 7;" onmouseenter="setGlow('#FFC107')" onmouseleave="resetGlow()">
                     <div class="bento-icon"><i class="fa-solid fa-money-bill-transfer"></i></div>
                     <div class="bento-text"><h6>เบิกเงิน</h6><small>WITHDRAW</small></div>
-                </a>
-
-                <a href="https://vkttrans.github.io/Leav/login.html" target="_blank" class="bento-card" data-menu-id="leave" data-menu-name="ลางาน (LEAVE REQUEST)" style="--accent: #FF4081; --accent-rgb: 255, 64, 129;" onmouseenter="setGlow('#FF4081')" onmouseleave="resetGlow()">
-                    <div class="bento-icon"><i class="fa-solid fa-user-clock"></i></div>
-                    <div class="bento-text"><h6>ลางาน</h6><small>LEAVE REQUEST</small></div>
                 </a>
 
                 <a href="https://script.google.com/macros/s/AKfycbzSDN0zmsbrKeGrOzE4zbZf9TyKpSFhOW3zEdyHo-L1DH5X6ZCl0yUkyKTEnLxccXB6/exec" target="_blank" class="bento-card" data-menu-id="stock" data-menu-name="เบิกของ (OFFICE STOCK)" style="--accent: #FF7043; --accent-rgb: 255, 112, 67;" onmouseenter="setGlow('#FF7043')" onmouseleave="resetGlow()">
@@ -442,24 +427,14 @@
                     <div class="bento-text"><h6>เบิกของ</h6><small>OFFICE STOCK</small></div>
                 </a>
 
-                <a href="https://vkttrans.github.io/Nexus/" target="_blank" class="bento-card" data-menu-id="hr" data-menu-name="ข้อมูลพนักงาน (HR DEPT)" style="--accent: #9C27B0; --accent-rgb: 156, 39, 176;" onmouseenter="setGlow('#9C27B0')" onmouseleave="resetGlow()">
-                    <div class="bento-icon"><i class="fa-solid fa-id-card"></i></div>
-                    <div class="bento-text"><h6>ข้อมูลพนักงาน</h6><small>HR DEPT</small></div>
-                </a>
-
                 <a href="https://script.google.com/macros/s/AKfycbwM-BB45Gjsy3qqZRSZGwX_f2uI2QOXfzXbfhw4HUq8T_yUGLmCG0jDGH7_goBRWbuPqQ/exec" target="_blank" class="bento-card" data-menu-id="tax50" data-menu-name="ออกทวิ 50 (TAX DOCS)" style="--accent: #00BCD4; --accent-rgb: 0, 188, 212;" onmouseenter="setGlow('#00BCD4')" onmouseleave="resetGlow()">
                     <div class="bento-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
                     <div class="bento-text"><h6>ออกทวิ 50</h6><small>TAX DOCS</small></div>
                 </a>
 
-                <a href="https://vkttrans.github.io/PDF53Blank/" target="_blank" class="bento-card" data-menu-id="pdf50" data-menu-name="สร้าง PDF 50 ทวิ (DOTMATRIX PDF)" style="--accent: #00E676; --accent-rgb: 0, 230, 118;" onmouseenter="setGlow('#00E676')" onmouseleave="resetGlow()">
+                <a href="https://vkttrans.github.io/PDF53Blank/" target="_blank" class="bento-card" data-menu-id="pdf50" data-menu-name="สร้าง PDF 50 ทวิ (DOTMATRIX PDF)" style="--accent: #10B981; --accent-rgb: 16, 185, 129;" onmouseenter="setGlow('#10B981')" onmouseleave="resetGlow()">
                     <div class="bento-icon"><i class="fa-solid fa-print"></i></div>
                     <div class="bento-text"><h6>สร้าง PDF 50 ทวิ</h6><small>DOTMATRIX PDF</small></div>
-                </a>
-
-                <a href="https://script.google.com/macros/s/AKfycbz1_LnXPIJ6N1-dGAeB_HPeLs3X_0wPGx_tu5oWKpMvchsmXpQTm5kgNrVwXDSOK9fzTg/exec" target="_blank" class="bento-card" data-menu-id="careers" data-menu-name="สมัครงาน (CAREERS)" style="--accent: #CDDC39; --accent-rgb: 205, 220, 57;" onmouseenter="setGlow('#CDDC39')" onmouseleave="resetGlow()">
-                    <div class="bento-icon"><i class="fa-solid fa-user-plus"></i></div>
-                    <div class="bento-text"><h6>สมัครงาน</h6><small>CAREERS</small></div>
                 </a>
 
                 <a href="https://vkttrans.github.io/ScanBill/" target="_blank" class="bento-card" data-menu-id="scanbill" data-menu-name="Scan Bill (VERIFY DOCS)" style="--accent: #4CAF50; --accent-rgb: 76, 175, 80;" onmouseenter="setGlow('#4CAF50')" onmouseleave="resetGlow()">
@@ -511,7 +486,6 @@
         <i class="fa-solid fa-user-shield"></i>
     </button>
 
-    <!-- Modal ตั้งค่าเปิด-ปิดการแสดงผลเมนู (Switch) -->
     <div class="modal fade" id="menuSettingsModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-md modal-dialog-scrollable">
             <div class="modal-content">
@@ -538,7 +512,6 @@
         </div>
     </div>
 
-    <!-- Modal ค้นหาลานตู้ -->
     <div class="modal fade" id="yardModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
             <div class="modal-content">
@@ -664,9 +637,7 @@
         let isAdmin = false;
         let currentPassword = "";
 
-        // --- ระบบจำค่าการซ่อนเมนูด้วย localStorage ---
-        const STORAGE_KEY = 'vkt_portal_hidden_menus_v1';
-        // ค่าเริ่มต้นให้ซ่อน 3 เมนู: เบิกเงิน, ซ่อมบำรุง/น้ำมัน, คิวช่าง
+        const STORAGE_KEY = 'vkt_portal_hidden_menus_v2';
         const DEFAULT_HIDDEN_MENUS = ['withdraw', 'maintenance', 'repairq'];
         let hiddenMenus = [];
 
@@ -676,7 +647,6 @@
             initMenuVisibility();
         });
 
-        // โหลดค่าที่เคยบันทึกไว้จาก localStorage
         function initMenuVisibility() {
             const saved = localStorage.getItem(STORAGE_KEY);
             if (saved !== null) {
@@ -692,7 +662,6 @@
             applyMenuVisibility();
         }
 
-        // นำค่าไปซ่อน/แสดงการ์ดบนหน้าจอจริง
         function applyMenuVisibility() {
             const cards = document.querySelectorAll('#internalOpsGrid .bento-card');
             let hiddenCount = 0;
@@ -713,13 +682,11 @@
             }
         }
 
-        // เปิด Modal ตั้งค่าพร้อมสร้างรายการ Switch
         function openMenuSettingsModal() {
             renderMenuSwitchList();
             new bootstrap.Modal(document.getElementById('menuSettingsModal')).show();
         }
 
-        // สร้างรายการ Switch จากเมนูทั้งหมดที่มีในหน้าเว็บ
         function renderMenuSwitchList() {
             const listContainer = document.getElementById('menuSwitchList');
             const cards = document.querySelectorAll('#internalOpsGrid .bento-card');
@@ -750,7 +717,6 @@
             });
         }
 
-        // เมื่อกดสลับ Switch รายตัว
         function toggleSingleMenu(menuId, isVisible) {
             if (isVisible) {
                 hiddenMenus = hiddenMenus.filter(id => id !== menuId);
@@ -766,7 +732,6 @@
             }
         }
 
-        // ปุ่มเปิดแสดงผลทั้งหมด
         function setAllMenus(showAll) {
             if (showAll) {
                 hiddenMenus = [];
@@ -779,7 +744,6 @@
             renderMenuSwitchList();
         }
 
-        // ปุ่มคืนค่าเริ่มต้น (ซ่อน 3 เมนูตามที่กำหนด)
         function resetDefaultMenus() {
             hiddenMenus = [...DEFAULT_HIDDEN_MENUS];
             localStorage.setItem(STORAGE_KEY, JSON.stringify(hiddenMenus));
@@ -868,7 +832,7 @@
                 yards.forEach((yard) => {
                     let adminBtns = isAdmin ? `
                         <div class="mt-3 d-flex gap-2 justify-content-end">
-                            <button class="btn btn-sm btn-outline-warning py-1 px-3 rounded-pill shadow-sm" style="font-size: 0.7rem; font-weight: 600;" onclick='openEditModal("edit", ${JSON.stringify(yard).replace(/'/g, "&#39;")})'><i class="fa-solid fa-pen me-1"></i> EDIT</button>
+                            <button class="btn btn-sm btn-outline-warning py-1 px-3 rounded-pill shadow-sm" style="font-size: 0.7rem; font-weight: 600;" onclick='openEditModal("edit", ${JSON.stringify(yard).replace(/'/g, "'")})'><i class="fa-solid fa-pen me-1"></i> EDIT</button>
                             <button class="btn btn-sm btn-outline-danger py-1 px-3 rounded-pill shadow-sm" style="font-size: 0.7rem; font-weight: 600;" onclick='deleteYard("${yard.name.replace(/'/g, "\\'")}")'><i class="fa-solid fa-trash me-1"></i> DEL</button>
                         </div>` : '';
 
